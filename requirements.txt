@@ -1,0 +1,12 @@
+# Exact versions so every teammate (and the deployed app) gets the same results.
+# A model saved with one scikit-learn version may not load in another.
+# scikit-learn stays on 1.7.2: newer versions deprecate the LogisticRegression
+# "penalty" parameter that the homework asks us to tune.
+scikit-learn==1.7.2
+imbalanced-learn==0.14.2
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+streamlit==1.68.0
