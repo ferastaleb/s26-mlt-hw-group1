@@ -51,6 +51,12 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+Create the EDA charts (saved in `reports/figures/`):
+
+```bash
+python src/eda.py
+```
+
 Train the models: _TODO_
 
 Run the app: _TODO_
