@@ -1,0 +1,30 @@
+# Sends the app to our Hugging Face Space every time we push to main.
+name: Deploy to Hugging Face
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: huggingface   # the GitHub environment that holds our token
+    steps:
+      - name: Get the code from GitHub
+        uses: actions/checkout@v4
+
+      - name: Collect only the files the app needs
+        run: |
+          mkdir -p space/app space/models space/reports/figures
+          cp deploy/huggingface/Dockerfile deploy/huggingface/README.md space/
+          cp app/*.py app/requirements.txt space/app/
+          cp models/best_model.joblib models/metrics.json space/models/
+          cp reports/figures/*.png space/reports/figures/
+
+      - name: Upload them to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}   # the token is saved in GitHub, never in the code
+        run: |
+          pip install -U huggingface_hub
+          hf upload ferastaleb/s26-mlt-hw-group1 space . --repo-type=space --commit-message="Deploy from GitHub"
