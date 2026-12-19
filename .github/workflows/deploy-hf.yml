@@ -17,7 +17,7 @@ jobs:
       - name: Collect only the files the app needs
         run: |
           mkdir -p space/app space/models space/reports/figures
-          cp deploy/huggingface/Dockerfile deploy/huggingface/README.md space/
+          cp Dockerfile README.md space/
           cp app/*.py app/requirements.txt space/app/
           cp models/best_model.joblib models/metrics.json space/models/
           cp reports/figures/*.png space/reports/figures/
