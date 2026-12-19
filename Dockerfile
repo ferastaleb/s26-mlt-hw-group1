@@ -3,8 +3,8 @@ FROM python:3.12-slim
 
 WORKDIR /home/user/app
 
-COPY app/requirements.txt app/requirements.txt
-RUN pip install --no-cache-dir -r app/requirements.txt
+COPY requirements.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Everything else in the Space: app/, models/ and reports/figures/.
 COPY . .
