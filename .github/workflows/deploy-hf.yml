@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir -p space/app space/models space/reports/figures
           cp Dockerfile README.md space/
-          cp app/*.py 
+          cp app/*.py space/app/
           cp requirements.txt space/
           cp models/best_model.joblib models/metrics.json space/models/
           cp reports/figures/*.png space/reports/figures/
