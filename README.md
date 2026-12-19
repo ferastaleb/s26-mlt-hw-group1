@@ -1,3 +1,13 @@
+---
+title: Customer Churn Predictor
+emoji: 📉
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8501
+pinned: false
+---
+
 # Customer Churn Prediction
 
 A web app that predicts whether a telecom customer is likely to leave (churn),
