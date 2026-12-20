@@ -1,0 +1,35 @@
+# Sends the app to Azure App Service every time we push to main.
+# GitHub keeps the source code. Azure only hosts (يستضيف) the app.
+# Put this file in the repo at: .github/workflows/deploy-azure.yml
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+env:
+  AZURE_WEBAPP_NAME: s26-mlt-hw-group1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: azure
+    steps:
+      - name: Get the code from GitHub
+        uses: actions/checkout@v4
+
+      - name: Collect only the files the app needs
+        run: |
+          mkdir -p package/app package/models package/reports/figures
+          cp app/*.py package/app/
+          cp requirements.txt package/requirements.txt   # Azure looks for it at the top
+          cp models/best_model.joblib models/metrics.json package/models/
+          cp reports/figures/*.png package/reports/figures/
+
+      - name: Upload them to Azure
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}   # saved in GitHub, never in the code
+          package: package
