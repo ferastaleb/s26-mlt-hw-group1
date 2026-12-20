@@ -6,6 +6,7 @@ name: Deploy to Azure App Service
 on:
   push:
     branches: [main]
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
 
 env:
   AZURE_WEBAPP_NAME: s26-mlt-hw-group1
@@ -13,6 +14,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: azure
     steps:
       - name: Get the code from GitHub
         uses: actions/checkout@v4
