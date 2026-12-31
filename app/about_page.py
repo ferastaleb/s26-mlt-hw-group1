@@ -40,8 +40,24 @@ def show_about_page(metrics_path, figures_dir):
     table = pd.DataFrame(metrics["models"]).T
     scores = table[["accuracy", "precision", "recall", "f1", "roc_auc"]].astype(float)
 
-    st.subheader("Performance on the test set")
+    # Why this model was chosen: F1 on the validation set.
+    selection = pd.DataFrame({
+        "Validation F1": table["validation"].apply(lambda v: v["f1"]),
+        "Test F1": table["f1"],
+    }).astype(float)
+
+    st.subheader("How we chose the best model")
     st.success(f"Best model: **{best}** (used for the predictions in this app)")
+    st.write(
+        f"We chose {best} because it has the highest F1-score on the validation "
+        f"set ({selection.loc[best, 'Validation F1']:.3f}). The test set was not used "
+        "to choose, so it stays a fair final check. The scores are close, so another "
+        "model can score slightly higher on the test set."
+    )
+    st.dataframe(selection.style.format("{:.3f}").highlight_max(color="#c8e6c9"),
+                 width="stretch")
+
+    st.subheader("Performance on the test set")
     st.dataframe(scores.style.format("{:.3f}").highlight_max(color="#c8e6c9"),
                  width="stretch")
     st.bar_chart(scores, stack=False)
